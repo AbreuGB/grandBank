@@ -125,6 +125,7 @@ python -m agentes.terminal_agent
 python -m banco_de_dados.scripts.create_table
 ```
 
+
 O último comando cria tabelas e insere dados. O F5 executa a configuração
 selecionada; **Debug Python File** não inicia o servidor Streamlit.
 
