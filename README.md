@@ -5,8 +5,7 @@ perguntas em linguagem natural e a API da OpenAI gera SQL para consultar um
 banco MySQL/TiDB. A aplicação apresenta duas opções: uma interface Streamlit e
 um agente executado pelo terminal.
 
-> Os registros do GrandBank são fictícios. Nunca publique senhas, certificados
-> ou chaves de API.
+> Os registros do GrandBank são fictícios.
 
 ## Funcionalidades
 
@@ -26,17 +25,11 @@ um agente executado pelo terminal.
 
 ### Interface Streamlit
 
-**Tela principal (home) do Streamlit**
+**Tela principal (home) do Streamlit e configurações**
 ![Tela principal do GrandBank Consultas](docs/imagens/streamlitHome.png)
 
-**Tela inicial e configurações**
-![Tela inicial e configurações](docs/imagens/streamlit.PNG)
-
-**Pergunta sobre clientes**
+**Pergunta sobre clientes e resultado da consulta**
 ![Pergunta e consulta de clientes](docs/imagens/Rstreamlit1.png)
-
-**Resultado da consulta**
-![Resultado da consulta de clientes](docs/imagens/Rstreamlit2.png)
 
 **Pergunta sobre pagamentos em São Paulo**
 ![Pergunta sobre pagamentos em São Paulo](docs/imagens/Rstreamlit3.png)
@@ -58,19 +51,13 @@ um agente executado pelo terminal.
 **Nomes retornados**
 ![Nomes de clientes retornados](docs/imagens/RterminalQuestion2.1.png)
 
-**Terminal pronto para outra pergunta**
-![Terminal aguardando outra pergunta](docs/imagens/RterminalQuestion2.png)
-
 ### DBeaver e métricas OpenAI
 
 As consultas do DBeaver mostram cinco clientes distintos em São Paulo. Esse
 valor é uma contagem de clientes, não a quantidade nem a soma dos pagamentos.
 
-**Consulta**
+**Consulta e Resultado: cinco clientes**
 ![Consulta de clientes em São Paulo no DBeaver](docs/imagens/RDbeaverQuery1.png)
-
-**Resultado: cinco clientes**
-![Resultado da consulta no DBeaver](docs/imagens/RDbeaverQuery2.png)
 
 As métricas abaixo são capturas do período selecionado no painel da OpenAI.
 
@@ -111,11 +98,6 @@ docs/imagens/             imagens desta documentação
 .vscode/                  configurações opcionais de execução no VS Code
 requirements.txt          dependências Python
 ```
-
-**Preciso subir `.vscode` no GitHub?** Não. O projeto funciona sem essa pasta.
-`.vscode/launch.json` é útil se eu quiser compartilhar os atalhos de F5 para
-executar a interface, o agente de terminal e o gerador de dados. Não coloque
-credenciais nessa pasta; mantenha o `.env` local e privado.
 
 ## Configuração e execução
 
