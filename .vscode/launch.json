@@ -1,0 +1,59 @@
+{
+    // Versão do formato de configuração de execução usado pelo VS Code.
+    "version": "0.2.0",
+    // Cada item representa uma opção que pode ser escolhida em Run and Debug.
+    "configurations": [
+        {
+            // Nome exibido no menu de configurações de execução.
+            // Cria tabelas e acrescenta até 100 clientes por execução, respeitando o limite de 500.
+            "name": "Criar tabelas e gerar dados",
+            // Usa o depurador Python da extensão Python do VS Code.
+            "type": "debugpy",
+            // Inicia uma nova execução do programa.
+            "request": "launch",
+            // Executa o módulo como `python -m`, preservando os imports do pacote.
+            "module": "banco_de_dados.scripts.create_table",
+            // Define a raiz do projeto como diretório atual da execução.
+            "cwd": "${workspaceFolder}",
+            // Mostra a entrada e a saída do programa no terminal integrado.
+            "console": "integratedTerminal",
+            // Carrega as variáveis do arquivo .env localizado na raiz do projeto.
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            // Nome exibido no menu de configurações de execução.
+            // Este agente consulta o banco, chama a API do OpenAI e executa a consulta gerada.
+            "name": "Executar agente SQL",
+            // Usa o depurador Python da extensão Python do VS Code.
+            "type": "debugpy",
+            // Inicia uma nova execução do programa.
+            "request": "launch",
+            // Executa o módulo como `python -m`, preservando os imports do pacote.
+            "module": "agentes.terminal_agent",
+            // Define a raiz do projeto como diretório atual da execução.
+            "cwd": "${workspaceFolder}",
+            // Mostra a entrada e a saída do programa no terminal integrado.
+            "console": "integratedTerminal",
+            // Carrega as variáveis do arquivo .env localizado na raiz do projeto.
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            // Inicia o servidor Streamlit pelo depurador ao selecionar esta configuração e pressionar F5.
+            "name": "Executar Streamlit",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "streamlit",
+            "args": [
+                "run",
+                "${workspaceFolder}\\agentes\\streamlit_agent.py"
+            ],
+            "cwd": "${workspaceFolder}",
+            // Mantém a raiz do projeto no caminho de importação dos pacotes irmãos.
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            },
+            "console": "integratedTerminal",
+            "envFile": "${workspaceFolder}\\.env"
+        }
+    ]
+}

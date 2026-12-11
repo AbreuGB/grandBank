@@ -1,0 +1,7 @@
+# Versoes instaladas no ambiente atual
+pandas==3.1.2
+openai==3.55.1
+streamlit==1.68.0
+mysql-connector-python==26.10.0
+faker==40.54.0
+python-dotenv==1.2.4
