@@ -1,9 +1,9 @@
 # GrandBank Consultas
 
-Projeto de estudo em Python que simula consultas a um banco de dados fictício. Faço
-perguntas em linguagem natural e a API da OpenAI gera SQL para consultar um
-banco MySQL/TiDB. A aplicação apresenta duas opções: uma interface Streamlit e
-um agente executado pelo terminal.
+Este projeto implementa um agente de consultas SQL em linguagem natural para o
+banco fictício GrandBank. O agente usa o esquema do banco para gerar e executar
+consultas `SELECT` compatíveis com MySQL/TiDB. Posso usá-lo pela interface
+Streamlit ou pelo terminal.
 
 > Os registros do GrandBank são fictícios.
 
@@ -16,9 +16,12 @@ um agente executado pelo terminal.
   valores são sorteados separadamente pelo módulo `random`.
 - Consulto clientes, endereços, pagamentos, movimentações, investimentos e
   empréstimos.
-- Envio a pergunta e o esquema real das tabelas à API da OpenAI para gerar SQL.
-- Uso o Streamlit para ver a pergunta, o SQL gerado e os resultados em tabela.
-- Uso o terminal para enviar perguntas e ver os resultados retornados.
+- Uso o esquema real e as instruções de `protocolos/prompt.json` para orientar a
+  API da OpenAI na geração de SQL.
+- Disponibilizo o agente de consultas SQL em duas interfaces: Streamlit e
+  terminal.
+- No Streamlit, vejo a pergunta, o SQL gerado e os resultados em tabela; no
+  terminal, envio perguntas e vejo os resultados retornados.
 - Confiro consultas e resultados no DBeaver e acompanho métricas de uso da API.
 
 ## Demonstração
@@ -140,7 +143,7 @@ selecionada; **Debug Python File** não inicia o servidor Streamlit.
   contados por `COUNT(DISTINCT cliente_id)` de cinco linhas de pagamentos.
   **Melhoria:** indicar na
   interface quando o resultado é uma lista, uma contagem ou uma soma (`SUM`).
-- **SQL e API:** reviso o SQL porque o prompt não garante segurança; o
-  Streamlit verifica apenas se começa com `SELECT`, e o terminal não faz essa
-  validação. **Melhoria:** compartilhar uma validação de consulta somente
-  leitura entre os dois agentes e usar credenciais read-only.
+- **SQL e API:** reviso o SQL porque o prompt não garante segurança. Os dois
+  agentes verificam se a resposta começa com `SELECT`, mas essa checagem simples
+  não substitui credenciais read-only nem uma validação completa da consulta.
+  **Melhoria:** fortalecer a validação e usar credenciais somente de leitura.
